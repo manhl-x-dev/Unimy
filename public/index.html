@@ -1,1 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UniMy Chat — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400&family=Space+Mono&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --bg: #04040a;
+    --fg: #f0ede8;
+    --gold: #c8a96e;
+    --blue: #4f8ef7;
+    --muted: rgba(240,237,232,0.3);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    perspective: 900px;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  /* Blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(130px);
+    pointer-events: none;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .blob-1 {
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, #2255cc44, transparent 65%);
+    top: -200px; left: -150px;
+    animation-duration: 24s;
+  }
+  .blob-2 {
+    width: 550px; height: 550px;
+    background: radial-gradient(circle, #c8a96e33, transparent 65%);
+    bottom: -150px; right: -100px;
+    animation-duration: 19s;
+    animation-delay: -9s;
+  }
+  .blob-3 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, #7b3fa811, transparent 65%);
+    top: 40%; left: 55%;
+    animation-duration: 28s;
+    animation-delay: -5s;
+  }
+
+  @keyframes drift {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(50px,35px) scale(1.08); }
+    100% { transform: translate(-25px,55px) scale(0.94); }
+  }
+
+  /* Scanline */
+  .scanline {
+    position: fixed;
+    left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--blue) 50%, transparent 100%);
+    opacity: 0;
+    animation: scan 7s ease-in-out infinite;
+    z-index: 50;
+  }
+  @keyframes scan {
+    0%   { top: -2px; opacity: 0; }
+    4%   { opacity: 0.5; }
+    96%  { opacity: 0.15; }
+    100% { top: 102%; opacity: 0; }
+  }
+
+  /* Corner marks */
+  .corner {
+    position: fixed;
+    width: 28px; height: 28px;
+    opacity: 0.25;
+  }
+  .corner--tl { top: 26px; left: 26px; border-top: 1px solid var(--fg); border-left: 1px solid var(--fg); }
+  .corner--tr { top: 26px; right: 26px; border-top: 1px solid var(--fg); border-right: 1px solid var(--fg); }
+  .corner--bl { bottom: 26px; left: 26px; border-bottom: 1px solid var(--fg); border-left: 1px solid var(--fg); }
+  .corner--br { bottom: 26px; right: 26px; border-bottom: 1px solid var(--fg); border-right: 1px solid var(--fg); }
+
+  /* Grid lines */
+  .grid-line {
+    position: fixed;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 20%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.03) 80%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Main */
+  main {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transform-style: preserve-3d;
+  }
+
+  /* Scene wrapper — receives mouse tilt */
+  .scene {
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== 3D BRAND ===== */
+  .brand {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(40px) rotateX(20deg);
+    animation: rise3d 1.4s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+    transform-style: preserve-3d;
+  }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 19vw, 210px);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: #f5f0e8;
+    text-shadow:
+      0 -1px 0 rgba(255,255,255,0.7),
+      1px  1px 0 #d4b97a,
+      2px  2px 0 #c0a060,
+      3px  3px 0 #a88840,
+      4px  4px 0 #906e28,
+      5px  5px 0 #7a5818,
+      6px  6px 0 #60420a,
+      7px  7px 0 #3a2200,
+      9px  9px 22px rgba(0,0,0,0.85),
+      14px 14px 45px rgba(0,0,0,0.6),
+      0    0   70px rgba(200,169,110,0.12);
+    cursor: default;
+    user-select: none;
+    transition: text-shadow 0.08s linear;
+  }
+
+  .brand-chat {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(13px, 1.8vw, 18px);
+    letter-spacing: 0.22em;
+    color: var(--blue);
+    text-transform: lowercase;
+    margin-top: 18px;
+    margin-left: 6px;
+    text-shadow:
+      0 1px 0 #1a50bb,
+      0 2px 0 #0e3a99,
+      0 3px 0 #082580,
+      0 5px 12px rgba(0,0,0,0.6),
+      0 0  25px rgba(79,142,247,0.5);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise3d 1s ease 0.8s forwards;
+  }
+
+  /* Divider */
+  .divider {
+    width: 1px;
+    height: 55px;
+    background: linear-gradient(to bottom, transparent, rgba(200,169,110,0.5), transparent);
+    margin: 2.2rem 0 2rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.1s forwards;
+    box-shadow: 0 0 14px rgba(200,169,110,0.25);
+  }
+
+  /* ===== 3D COMING SOON ===== */
+  .coming {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: clamp(11px, 1.8vw, 15px);
+    letter-spacing: 0.62em;
+    text-transform: uppercase;
+    color: rgba(240,237,232,0.75);
+    text-shadow:
+      0  1px 0 rgba(255,255,255,0.08),
+      1px 2px 0 rgba(0,0,0,0.55),
+      2px 4px 0 rgba(0,0,0,0.3),
+      3px 6px 12px rgba(0,0,0,0.5),
+      0   0  25px rgba(79,142,247,0.12);
+    opacity: 0;
+    transform: translateY(18px);
+    animation: rise3d 1s ease 1.3s forwards;
+  }
+  .coming::before,
+  .coming::after {
+    content: '—';
+    opacity: 0.28;
+    margin: 0 18px;
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    vertical-align: middle;
+    margin-left: 10px;
+    animation: pulse 2.2s ease-in-out infinite;
+    box-shadow: 0 0 6px var(--blue);
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 4px 0 rgba(79,142,247,0.7); }
+    50%       { box-shadow: 0 0 0 9px rgba(79,142,247,0); }
+  }
+
+  /* Bottom label */
+  .bottom-label {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: rgba(240,237,232,0.12);
+    text-transform: uppercase;
+    z-index: 20;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 2s forwards;
+    white-space: nowrap;
+  }
+
+  @keyframes rise3d {
+    to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="scanline"></div>
+
+<div class="grid-line" style="top:25%"></div>
+<div class="grid-line" style="top:50%"></div>
+<div class="grid-line" style="top:75%"></div>
+
+<div class="corner corner--tl"></div>
+<div class="corner corner--tr"></div>
+<div class="corner corner--bl"></div>
+<div class="corner corner--br"></div>
+
+<main>
+  <div class="scene" id="scene">
+    <div class="brand">
+      <span class="brand-name" id="brandName">UniMy</span>
+      <span class="brand-chat">chat</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="coming">
+      Coming Soon<span class="pulse-dot"></span>
+    </p>
+  </div>
+</main>
+
+<div class="bottom-label">© 2025 UniMy — All rights reserved</div>
+
+<script>
+  const scene    = document.getElementById('scene');
+  const brandName = document.getElementById('brandName');
+  let cx = window.innerWidth / 2;
+  let cy = window.innerHeight / 2;
+
+  document.addEventListener('mousemove', (e) => {
+    const dx = (e.clientX - cx) / cx; // -1 … 1
+    const dy = (e.clientY - cy) / cy;
+
+    const rotX = -dy * 7;
+    const rotY =  dx * 9;
+    scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+
+    // Shift the gold 3D shadow layers with the mouse for extra depth illusion
+    const sx = dx * 9;
+    const sy = dy * 5;
+
+    brandName.style.textShadow = `
+      0 -1px 0 rgba(255,255,255,0.7),
+      ${1+sx*0.12}px ${1+sy*0.12}px 0 #d4b97a,
+      ${2+sx*0.22}px ${2+sy*0.22}px 0 #c0a060,
+      ${3+sx*0.32}px ${3+sy*0.32}px 0 #a88840,
+      ${4+sx*0.42}px ${4+sy*0.42}px 0 #906e28,
+      ${5+sx*0.52}px ${5+sy*0.52}px 0 #7a5818,
+      ${6+sx*0.62}px ${6+sy*0.62}px 0 #60420a,
+      ${7+sx*0.72}px ${7+sy*0.72}px 0 #3a2200,
+      ${9+sx}px ${9+sy}px 22px rgba(0,0,0,0.9),
+      ${14+sx*1.3}px ${14+sy*1.3}px 45px rgba(0,0,0,0.6),
+      0 0 70px rgba(200,169,110,0.18)
+    `;
+  });
+
+  window.addEventListener('resize', () => {
+    cx = window.innerWidth / 2;
+    cy = window.innerHeight / 2;
+  });
+
+  document.addEventListener('mouseleave', () => {
+    scene.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+</script>
+</body>
+      </html>
