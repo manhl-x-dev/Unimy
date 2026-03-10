@@ -37,17 +37,15 @@ body.ltr{font-family:'Syne',sans-serif;direction:ltr;text-align:left;}
   radial-gradient(1px 1px at 91% 62%,rgba(255,255,255,.55) 0%,transparent 100%),
   radial-gradient(1.5px 1.5px at 74% 90%,rgba(255,255,255,.65) 0%,transparent 100%);}
 
-/* LANG BTN */
-.lang-btn{position:fixed;bottom:28px;left:28px;z-index:999;
-  background:rgba(8,20,45,.92);border:1px solid var(--gold);
-  border-radius:50px;padding:9px 20px;cursor:pointer;
-  font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;
+/* LANG BTN — inside nav */
+.lang-btn{background:rgba(8,20,45,.6);border:1px solid var(--gold);
+  border-radius:50px;padding:7px 16px;cursor:pointer;
+  font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;
   backdrop-filter:blur(12px);transition:all .3s;
-  display:flex;align-items:center;gap:8px;font-family:inherit;
-  box-shadow:0 0 20px rgba(201,168,76,.2);}
-body.ltr .lang-btn{left:auto;right:28px;}
-.lang-btn:hover{background:var(--gold);color:#000;box-shadow:0 0 30px rgba(201,168,76,.5);transform:translateY(-2px);}
-.lang-icon{font-size:14px;}
+  display:flex;align-items:center;gap:6px;font-family:inherit;
+  box-shadow:0 0 14px rgba(201,168,76,.15);}
+.lang-btn:hover{background:var(--gold);color:#000;box-shadow:0 0 22px rgba(201,168,76,.5);}
+.lang-icon{font-size:13px;}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;
@@ -251,16 +249,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);
 <body>
 <div class="bg-fx"><div class="stars"></div></div>
 
-<!-- Lang Toggle -->
-<button class="lang-btn" onclick="toggleLang()">
-  <span class="lang-icon">🌐</span>
-  <span id="langTxt">EN</span>
-</button>
-
 <!-- NAV -->
 <nav>
   <div class="nav-logo">UNIMY<span>CHAT</span></div>
-  <button class="nav-cta" id="navCta">اشترك الآن</button>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+      <span class="lang-icon">🌐</span>
+      <span id="langTxt">EN</span>
+    </button>
+    <button class="nav-cta" id="navCta">اشترك الآن</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -381,5 +379,156 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);
   <p class="foot-copy" id="footCopy">© 2025 UnimyChat. جميع الحقوق محفوظة.</p>
   <div class="socials">
     <!-- Instagram -->
-    <a href="#" class="sl" title="Instagram">
-      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-
+    <a href="https://www.instagram.com/unimy_ar?igsh=dXl1OWlpYzdwbWl5" target="_blank" class="sl" title="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@unimy_ar?_r=1&_t=ZN-94aI3aQbWr8" target="_blank" class="sl" title="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+/* ── LANGUAGE ── */
+let isAr = true;
+const T = {
+  ar:{
+    badge:'✦ قادم قريباً ✦',sub:'دردشة عالمية وتصاميم احترافية للجميع — في كل مكان من العالم',
+    nav:'اشترك الآن',cta:'اشترك الآن',
+    secLbl:'ما الذي نقدمه',secTitle:'مميزات لا مثيل لها',
+    f1t:'دردشة عالمية',f1d:'تواصل مع أشخاص من جميع أنحاء العالم بسهولة ودون حدود جغرافية',
+    f2t:'تصاميم احترافية',f2d:'أدوات تصميم متقدمة تمكّنك من إنشاء محتوى بصري مذهل ومحترف',
+    f3t:'خصوصية وأمان',f3d:'حماية كاملة لبياناتك وخصوصيتك مع تشفير من الطرف إلى الطرف',
+    f4t:'سرعة فائقة',f4d:'استجابة فورية وأداء سلس على جميع الأجهزة وفي كل مكان',
+    csEye:'كن الأول',csTitle:'قادم قريباً',
+    csSub:'كن خبيراً في أول تطبيق رقمي عالمي — سجّل اهتمامك الآن وكن من أوائل المستخدمين',
+    csCta:'سجّل اهتمامك',sl1:'إطلاق قريب',sl2:'مجتمع عالمي',sl3:'تجربة فريدة',
+    foot:'© 2025 UnimyChat. جميع الحقوق محفوظة.',arrow:'←'
+  },
+  en:{
+    badge:'✦ COMING SOON ✦',sub:'Global chat and professional designs for everyone, all over the world',
+    nav:'Join Now',cta:'Join Now',
+    secLbl:'WHAT WE OFFER',secTitle:'Unmatched Features',
+    f1t:'Global Chat',f1d:'Connect with people from all over the world easily and without boundaries',
+    f2t:'Professional Designs',f2d:'Advanced design tools enabling stunning professional visual content',
+    f3t:'Privacy & Security',f3d:'Complete data protection with end-to-end encryption',
+    f4t:'Lightning Fast',f4d:'Instant response and smooth performance on all devices everywhere',
+    csEye:'BE THE FIRST',csTitle:'Coming Soon',
+    csSub:'Become an expert on the first global digital app — register your interest now',
+    csCta:'Register Interest',sl1:'Launch Soon',sl2:'Global Community',sl3:'Unique Experience',
+    foot:'© 2025 UnimyChat. All rights reserved.',arrow:'→'
+  }
+};
+const MAP = {badge:'badge',heroSub:'sub',secLbl:'secLbl',secTitle:'secTitle',f1t:'f1t',f1d:'f1d',f2t:'f2t',f2d:'f2d',f3t:'f3t',f3d:'f3d',f4t:'f4t',f4d:'f4d',csEye:'csEye',csTitle:'csTitle',csSub:'csSub',sl1:'sl1',sl2:'sl2',sl3:'sl3',footCopy:'foot'};
+
+function applyLang(k){
+  for(const [id,key] of Object.entries(MAP)){
+    const el=document.getElementById(id);if(el)el.textContent=T[k][key];
+  }
+  document.getElementById('navCta').textContent=T[k].nav;
+  document.getElementById('ctaTxt').textContent=T[k].cta;
+  document.getElementById('csTxt').textContent=T[k].csCta;
+  document.getElementById('ctaArrow').textContent=T[k].arrow;
+  document.getElementById('csArrow').textContent=T[k].arrow;
+}
+function toggleLang(){
+  isAr=!isAr;
+  const h=document.documentElement;
+  const b=document.body;
+  if(isAr){
+    h.setAttribute('lang','ar');
+    h.setAttribute('dir','rtl');
+    b.classList.remove('ltr');
+    document.getElementById('langTxt').textContent='EN';
+  } else {
+    h.setAttribute('lang','en');
+    h.setAttribute('dir','ltr');
+    b.classList.add('ltr');
+    document.getElementById('langTxt').textContent='ع';
+  }
+  applyLang(isAr?'ar':'en');
+}
+
+/* ── ORBITAL ICONS ── */
+const scene = document.getElementById('scene');
+const icons = document.querySelectorAll('.fi');
+const N = icons.length;
+
+// Radii as fraction of scene size (computed each frame)
+const R_IN_F  = 0.31;
+const R_OUT_F = 0.41;
+
+const data = Array.from({length:N},(_,i)=>({
+  angle : (i/N)*Math.PI*2,
+  speed : (i%2===0?0.30:-0.24)+i*0.015,
+  rf    : i%2===0 ? R_IN_F : R_OUT_F,
+  gP    : (i/N)*Math.PI*2,
+  gS    : 1.1+i*0.26,
+}));
+
+let tPX=0,tPY=0,cPX=0,cPY=0;
+document.addEventListener('mousemove',e=>{
+  const rc=scene.getBoundingClientRect();
+  tPX=(e.clientX-(rc.left+rc.width/2))/rc.width;
+  tPY=(e.clientY-(rc.top+rc.height/2))/rc.height;
+});
+
+let prev=null;
+function frame(ts){
+  if(!prev)prev=ts;
+  const dt=Math.min((ts-prev)/1000,0.05);
+  prev=ts;
+  cPX+=(tPX-cPX)*0.07;
+  cPY+=(tPY-cPY)*0.07;
+
+  const W=scene.offsetWidth;
+  const CX=W/2, CY=W/2;
+  const PS=W*0.04; // parallax strength = 4% of scene
+
+  data.forEach((d,i)=>{
+    d.angle+=d.speed*dt;
+    const R=W*d.rf;
+    const px=CX+Math.cos(d.angle)*R;
+    const py=CY+Math.sin(d.angle)*R;
+    const depth=d.rf/R_OUT_F;
+
+    icons[i].style.left=(px+cPX*PS*depth)+'px';
+    icons[i].style.top =(py+cPY*PS*depth)+'px';
+
+    if(!icons[i].matches(':hover')){
+      const g=(Math.sin(ts*.001*d.gS+d.gP)+1)/2;
+      const sc=(1+0.07*g).toFixed(3);
+      const bv=(0.10+0.22*g).toFixed(2);
+      const sz=(14+14*g).toFixed(1);
+      icons[i].style.boxShadow=`0 0 ${sz}px rgba(10,240,255,${bv}),inset 0 0 8px rgba(10,240,255,.05)`;
+      icons[i].style.transform=`translate(-50%,-50%) scale(${sc})`;
+    }
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+icons.forEach(ic=>{
+  ic.addEventListener('mouseenter',()=>{ic.style.transform='translate(-50%,-50%) scale(1.22)';});
+});
+
+/* ── GLOBE 3D FLOAT ── */
+const g3d=document.getElementById('g3d');
+const gu=document.getElementById('gu');
+const gc=document.getElementById('gc');
+let fa=0;
+function floatGlobe(){
+  fa+=0.013;
+  const ty=Math.sin(fa)*2;
+  const rx=12+Math.sin(fa*.65)*2;
+  const ry=-4+Math.sin(fa*.45)*1.5;
+  g3d.style.transform=`translate(-50%,-50%) translateY(${ty}px)`;
+  gu.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  gc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  requestAnimationFrame(floatGlobe);
+}
+requestAnimationFrame(floatGlobe);
+</script>
+</body>
+</html>
