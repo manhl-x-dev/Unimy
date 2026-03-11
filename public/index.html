@@ -4,100 +4,100 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UniMy - المنظومة المتكاملة</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Syne:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #030812; --card: rgba(8, 20, 45, 0.4);
-  --cyan: #0af0ff; --blue: #2d6fd4;
-  --text: #e8edf5; --text2: #8a9bb5;
-  --border: rgba(42, 80, 140, 0.3);
+  --bg: #030812; --card: rgba(8, 20, 45, 0.6);
+  --gold: #c9a84c; --cyan: #0af0ff; --blue: #2d6fd4;
+  --text: #e8edf5; --text2: #8a9bb5; --border: rgba(42, 80, 140, 0.3);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
-  font-family: 'Tajawal', sans-serif; background: var(--bg); 
-  color: var(--text); overflow-x: hidden; transition: 0.5s;
-}
+html { scroll-behavior: smooth; }
+body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 body.ltr { font-family: 'Syne', sans-serif; direction: ltr; text-align: left; }
 
-/* الخلفية الفضائية */
+/* تأثير النجوم من ملفك القديم */
 .bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .bg-fx::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(10, 240, 255, 0.05), transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(26, 74, 138, 0.3) 0%, transparent 70%);
+}
+.stars {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(1px 1px at 10% 10%, #fff, transparent), radial-gradient(1.2px 1.2px at 50% 50%, #fff, transparent), radial-gradient(1px 1px at 90% 20%, #fff, transparent);
+  opacity: 0.3;
 }
 
-/* القائمة العلوية */
+/* القائمة العلويّة */
 nav {
   position: fixed; top: 0; width: 100%; z-index: 100;
   padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px); border-bottom: 1px solid var(--border);
 }
 .nav-logo { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--cyan); }
 .lang-btn {
   background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
   padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s;
 }
-.lang-btn:hover { background: var(--cyan); color: #000; }
 
-/* قسم الهيرو والدوران */
+/* قسم الهيرو والدوران (المستوحى من صورتك) */
 .hero {
-  position: relative; height: 100vh; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; z-index: 1; text-align: center;
+  position: relative; min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 1; padding-top: 120px;
 }
-.hero-content { margin-bottom: 30px; z-index: 20; pointer-events: none; }
-.badge { background: rgba(10, 240, 255, 0.1); padding: 5px 15px; border-radius: 20px; color: var(--cyan); font-size: 14px; }
-
-/* المنظومة الدوارة */
-.scene { position: relative; width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
+.scene { position: relative; width: min(450px, 90vw); height: min(450px, 90vw); display: flex; align-items: center; justify-content: center; margin: 40px 0; }
 .unimy-center {
-  width: 120px; height: 120px; border-radius: 50%;
-  background: radial-gradient(circle, #1a4a8a, #05102a);
-  box-shadow: 0 0 40px var(--cyan);
+  width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #1a4a8a, #05102a);
+  box-shadow: 0 0 50px var(--cyan), inset 0 0 20px rgba(10, 240, 255, 0.2);
   display: flex; align-items: center; justify-content: center;
-  z-index: 10; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 24px;
+  z-index: 10; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 26px;
 }
 
-.orbit-container { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+/* مدارات الفقاعات */
+.orbit { position: absolute; width: 100%; height: 100%; pointer-events: none; }
 .bubble {
-  position: absolute; top: 50%; left: 50%; width: 70px; height: 70px;
-  border-radius: 50%; background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(10, 240, 255, 0.2); backdrop-filter: blur(5px);
+  position: absolute; top: 50%; left: 50%; width: 75px; height: 75px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(10, 240, 255, 0.2); backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: bold; pointer-events: auto; cursor: pointer; transition: 0.3s;
+  font-size: 11px; font-weight: bold; pointer-events: auto; cursor: pointer; transition: 0.4s;
 }
-.bubble:hover { border-color: var(--cyan); box-shadow: 0 0 20px var(--cyan); scale: 1.1; }
+.bubble:hover { border-color: var(--cyan); box-shadow: 0 0 25px var(--cyan); transform: translate(-50%, -50%) scale(1.15); }
 
-/* أنيميشن الدوران */
 @keyframes rotateOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes keepUpright { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes counterRotate { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
 
-/* توزيع المدارات */
-.b1 { animation: rotateOrbit 20s linear infinite; } .b1 .bubble { transform: translate(150px); animation: keepUpright 20s linear infinite; }
-.b2 { animation: rotateOrbit 25s linear infinite reverse; } .b2 .bubble { transform: translate(-160px); animation: keepUpright 25s linear infinite reverse; }
-.b3 { animation: rotateOrbit 18s linear infinite; } .b3 .bubble { transform: translate(0, 170px); animation: keepUpright 18s linear infinite; }
-.b4 { animation: rotateOrbit 30s linear infinite reverse; } .b4 .bubble { transform: translate(0, -180px); animation: keepUpright 30s linear infinite reverse; }
-.b5 { animation: rotateOrbit 22s linear infinite; } .b5 .bubble { transform: translate(120px, 120px); animation: keepUpright 22s linear infinite; }
-.b6 { animation: rotateOrbit 28s linear infinite reverse; } .b6 .bubble { transform: translate(-120px, -120px); animation: keepUpright 28s linear infinite reverse; }
-.b7 { animation: rotateOrbit 15s linear infinite; } .b7 .bubble { transform: translate(-130px, 130px); animation: keepUpright 15s linear infinite; }
-.b8 { animation: rotateOrbit 35s linear infinite reverse; } .b8 .bubble { transform: translate(130px, -130px); animation: keepUpright 35s linear infinite reverse; }
+/* توزيع المدارات الـ 8 */
+.o1 { animation: rotateOrbit 20s linear infinite; } .o1 .bubble { transform: translate(160px); animation: counterRotate 20s linear infinite; }
+.o2 { animation: rotateOrbit 25s linear infinite reverse; } .o2 .bubble { transform: translate(-170px); animation: counterRotate 25s linear infinite reverse; }
+.o3 { animation: rotateOrbit 22s linear infinite; } .o3 .bubble { transform: translate(0, 180px); animation: counterRotate 22s linear infinite; }
+.o4 { animation: rotateOrbit 30s linear infinite reverse; } .o4 .bubble { transform: translate(0, -190px); animation: counterRotate 30s linear infinite reverse; }
+.o5 { animation: rotateOrbit 18s linear infinite; } .o5 .bubble { transform: translate(130px, 130px); animation: counterRotate 18s linear infinite; }
+.o6 { animation: rotateOrbit 28s linear infinite reverse; } .o6 .bubble { transform: translate(-130px, -130px); animation: counterRotate 28s linear infinite reverse; }
+.o7 { animation: rotateOrbit 15s linear infinite; } .o7 .bubble { transform: translate(-140px, 140px); animation: counterRotate 15s linear infinite; }
+.o8 { animation: rotateOrbit 35s linear infinite reverse; } .o8 .bubble { transform: translate(140px, -140px); animation: counterRotate 35s linear infinite reverse; }
 
-/* التذييل */
+/* قسم المميزات (من ملفك القديم) */
+.features { padding: 100px 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; z-index: 1; position: relative; }
+.feat-card { background: var(--card); padding: 30px; border-radius: 20px; border: 1px solid var(--border); backdrop-filter: blur(10px); transition: 0.3s; }
+.feat-card:hover { border-color: var(--cyan); transform: translateY(-10px); background: rgba(10, 240, 255, 0.05); }
+.feat-card h3 { margin: 15px 0 10px; font-size: 18px; }
+.feat-card p { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+/* قسم قريباً (من ملفك القديم) */
+.coming-soon { text-align: center; padding: 100px 5%; position: relative; z-index: 1; }
+.cs-box { background: linear-gradient(145deg, rgba(10, 240, 255, 0.1), transparent); padding: 60px 20px; border-radius: 30px; border: 1px solid var(--border); }
+
 footer { padding: 40px; text-align: center; z-index: 10; position: relative; border-top: 1px solid var(--border); }
-.social { display: flex; justify-content: center; gap: 20px; margin-bottom: 15px; }
+.social { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
 .social a { color: var(--text2); text-decoration: none; font-size: 14px; transition: 0.3s; }
-.social a:hover { color: var(--cyan); }
-
-@media (max-width: 600px) {
-  .scene { width: 300px; height: 300px; }
-  .bubble { width: 55px; height: 55px; font-size: 9px; }
-  .b1 .bubble { transform: translate(110px); }
-  .b2 .bubble { transform: translate(-120px); }
-}
+.social a:hover { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
 </style>
 </head>
 <body>
-<div class="bg-fx"></div>
+<div class="bg-fx"><div class="stars"></div></div>
 
 <nav>
   <div class="nav-logo">UniMy</div>
@@ -105,21 +105,48 @@ footer { padding: 40px; text-align: center; z-index: 10; position: relative; bor
 </nav>
 
 <section class="hero">
-  <div class="hero-content">
-    <span class="badge" id="badgeText">المنظومة الشاملة</span>
-    <h2 id="heroSub">عالم واحد، ثمانية مفاهيم، إمكانيات لا حصر لها</h2>
+  <div style="text-align:center; z-index:20;">
+    <span class="badge" id="badgeText" style="color:var(--cyan); border:1px solid var(--cyan); padding:5px 15px; border-radius:20px;">المنظومة الشاملة</span>
+    <h1 id="heroTitle" style="margin-top:15px; font-size:clamp(24px, 5vw, 42px);">مستقبل التواصل الرقمي</h1>
   </div>
 
   <div class="scene">
     <div class="unimy-center">UniMy</div>
-    <div class="orbit-container b1"><div class="bubble"><span class="b-txt">صداقة</span></div></div>
-    <div class="orbit-container b2"><div class="bubble"><span class="b-txt">تصميم</span></div></div>
-    <div class="orbit-container b3"><div class="bubble"><span class="b-txt">عمل</span></div></div>
-    <div class="orbit-container b4"><div class="bubble"><span class="b-txt">مال</span></div></div>
-    <div class="orbit-container b5"><div class="bubble"><span class="b-txt">دردشة</span></div></div>
-    <div class="orbit-container b6"><div class="bubble"><span class="b-txt">إبداع</span></div></div>
-    <div class="orbit-container b7"><div class="bubble"><span class="b-txt">تجارة</span></div></div>
-    <div class="orbit-container b8"><div class="bubble"><span class="b-txt">وحدة</span></div></div>
+    <div class="orbit o1"><div class="bubble"><span class="b-txt">صداقة</span></div></div>
+    <div class="orbit o2"><div class="bubble"><span class="b-txt">تصميم</span></div></div>
+    <div class="orbit o3"><div class="bubble"><span class="b-txt">عمل</span></div></div>
+    <div class="orbit o4"><div class="bubble"><span class="b-txt">مال</span></div></div>
+    <div class="orbit o5"><div class="bubble"><span class="b-txt">دردشة</span></div></div>
+    <div class="orbit o6"><div class="bubble"><span class="b-txt">إبداع</span></div></div>
+    <div class="orbit o7"><div class="bubble"><span class="b-txt">تجارة</span></div></div>
+    <div class="orbit o8"><div class="bubble"><span class="b-txt">وحدة</span></div></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feat-card">
+    <h3 id="f1t">دردشة عالمية</h3>
+    <p id="f1d">تواصل مع أي شخص في أي مكان مع ترجمة فورية لجميع اللغات</p>
+  </div>
+  <div class="feat-card">
+    <h3 id="f2t">تصاميم ذكية</h3>
+    <p id="f2d">واجهة مستخدم مبتكرة تتكيف مع أسلوبك واحتياجاتك اليومية</p>
+  </div>
+  <div class="feat-card">
+    <h3 id="f3t">خصوصية كاملة</h3>
+    <p id="f3d">تشفير من الطرف إلى الطرف لضمان أمان محادثاتك وبياناتك</p>
+  </div>
+  <div class="feat-card">
+    <h3 id="f4t">أداء فائق</h3>
+    <p id="f4d">سرعة استجابة مذهلة وتجربة سلسة على جميع الأجهزة</p>
+  </div>
+</section>
+
+<section class="coming-soon">
+  <div class="cs-box">
+    <h2 id="csTitle">قادم قريباً</h2>
+    <p id="csSub" style="max-width:600px; margin:15px auto; color:var(--text2);">سجل الآن لتكون من أوائل المختبرين للمنظومة الجديدة</p>
+    <button class="lang-btn" style="margin-top:20px; padding:12px 35px;" id="mainCta">اشترك الآن</button>
   </div>
 </section>
 
@@ -135,15 +162,13 @@ footer { padding: 40px; text-align: center; z-index: 10; position: relative; bor
 <script>
 const translations = {
   ar: {
-    badge: "المنظومة الشاملة",
-    sub: "عالم واحد، ثمانية مفاهيم، إمكانيات لا حصر لها",
-    copy: "© 2024 UniMy. جميع الحقوق محفوظة.",
+    badge: "المنظومة الشاملة", title: "مستقبل التواصل الرقمي", cta: "اشترك الآن", csTitle: "قادم قريباً",
+    f1t: "دردشة عالمية", f2t: "تصاميم ذكية", f3t: "خصوصية كاملة", f4t: "أداء فائق",
     bubbles: ["صداقة", "تصميم", "عمل", "مال", "دردشة", "إبداع", "تجارة", "وحدة"]
   },
   en: {
-    badge: "Comprehensive Ecosystem",
-    sub: "One World, Eight Concepts, Endless Possibilities",
-    copy: "© 2024 UniMy. All Rights Reserved.",
+    badge: "Integrated System", title: "The Future of Digital Connection", cta: "Join Now", csTitle: "Coming Soon",
+    f1t: "Global Chat", f2t: "Smart Design", f3t: "Full Privacy", f4t: "Extreme Speed",
     bubbles: ["Friendship", "Design", "Work", "Money", "Chat", "Creativity", "Trade", "Unity"]
   }
 };
@@ -151,20 +176,23 @@ const translations = {
 const langBtn = document.getElementById('langBtn');
 langBtn.addEventListener('click', () => {
   const isAr = document.body.getAttribute('dir') === 'rtl';
-  const nextLang = isAr ? 'en' : 'ar';
+  const L = isAr ? 'en' : 'ar';
   
   document.body.setAttribute('dir', isAr ? 'ltr' : 'rtl');
   document.body.classList.toggle('ltr');
   langBtn.textContent = isAr ? 'AR' : 'EN';
 
-  document.getElementById('badgeText').textContent = translations[nextLang].badge;
-  document.getElementById('heroSub').textContent = translations[nextLang].sub;
-  document.getElementById('footerCopy').textContent = translations[nextLang].copy;
+  document.getElementById('badgeText').textContent = translations[L].badge;
+  document.getElementById('heroTitle').textContent = translations[L].title;
+  document.getElementById('csTitle').textContent = translations[L].csTitle;
+  document.getElementById('mainCta').textContent = translations[L].cta;
+  
+  document.getElementById('f1t').textContent = translations[L].f1t;
+  document.getElementById('f2t').textContent = translations[L].f2t;
+  document.getElementById('f3t').textContent = translations[L].f3t;
+  document.getElementById('f4t').textContent = translations[L].f4t;
 
-  const bubbleTexts = document.querySelectorAll('.b-txt');
-  bubbleTexts.forEach((el, index) => {
-    el.textContent = translations[nextLang].bubbles[index];
-  });
+  document.querySelectorAll('.b-txt').forEach((el, i) => { el.textContent = translations[L].bubbles[i]; });
 });
 </script>
 </body>
