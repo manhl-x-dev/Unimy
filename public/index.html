@@ -301,10 +301,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);
 <div class="modal" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal('subscribeModal')" aria-label="إغلاق">✕</button>
-    <h3 id="modalTitle">اشترك في النشرة البريدية</h3>
-    <p id="modalDesc">كن أول من يعلم بموعد الإطلاق واحصل على مزايا حصرية</p>
-    <input type="email" class="modal-input" id="modalEmail" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني">
-    <button class="modal-btn" onclick="subscribeNewsletter()" id="modalBtn">اشتراك</button>
+    <div style="font-size: 60px; margin-bottom: 20px; text-align: center;">🚀</div>
+    <h3 style="font-size: 28px; margin-bottom: 15px; text-align: center;">قريباً!</h3>
+    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 30px; color: var(--text2); text-align: center;">
+      منصة UnimyChat تحت التطوير حالياً<br>
+      <strong style="color: var(--gold-l);">تابعنا على السوشيال ميديا</strong><br>
+      لتصلك كل الأخبار أولاً بأول
+    </p>
+    <div style="display: flex; justify-content: center; gap: 25px; margin: 30px 0 20px;">
+      <a href="https://instagram.com/unimychat" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(45deg, #f09433, #d62976, #962fbf); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">📷</a>
+      <a href="https://tiktok.com/@unimychat" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">⏱️</a>
+    </div>
   </div>
 </div>
 
@@ -864,12 +871,6 @@ function toggleLang() {
   });
 }
 
-// التحقق من صحة البريد الإلكتروني
-function validateEmail(email) {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
-}
-
 // وظائف النوافذ المنبثقة
 function openModal(modalId) {
   document.getElementById(modalId).classList.add('active');
@@ -877,18 +878,6 @@ function openModal(modalId) {
 
 function closeModal(modalId) {
   document.getElementById(modalId).classList.remove('active');
-}
-
-// الاشتراك في النشرة البريدية
-function subscribeNewsletter() {
-  const email = document.getElementById('modalEmail').value;
-  if (validateEmail(email)) {
-    showToast(window.translations[window.currentLang].toastSuccess);
-    closeModal('subscribeModal');
-    document.getElementById('modalEmail').value = '';
-  } else {
-    showToast(window.translations[window.currentLang].invalidEmail);
-  }
 }
 
 // تسجيل الاهتمام
