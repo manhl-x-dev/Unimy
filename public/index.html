@@ -3,392 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UnimyChat</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>UniMy - المنظومة المتكاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Syne:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#030812;--card:rgba(8,20,45,0.75);
-  --gold:#c9a84c;--gold-l:#e8c97a;
-  --blue:#2d6fd4;--cyan:#0af0ff;
-  --text:#e8edf5;--text2:#8a9bb5;--text3:#3a4a62;
-  --border:rgba(42,80,140,0.3);
-  --gg:rgba(201,168,76,0.35);--gb:rgba(45,111,212,0.3);
+:root {
+  --bg: #030812; --card: rgba(8, 20, 45, 0.4);
+  --cyan: #0af0ff; --blue: #2d6fd4;
+  --text: #e8edf5; --text2: #8a9bb5;
+  --border: rgba(42, 80, 140, 0.3);
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
-body.ltr{font-family:'Syne',sans-serif;direction:ltr;text-align:left;}
 
-/* BG */
-.bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;}
-.bg-fx::before{content:'';position:absolute;inset:0;background:
-  radial-gradient(ellipse 80% 60% at 50% -10%,rgba(26,74,138,.45) 0%,transparent 70%),
-  radial-gradient(ellipse 50% 40% at 85% 85%,rgba(106,61,232,.18) 0%,transparent 60%),
-  radial-gradient(ellipse 40% 30% at 8% 60%,rgba(201,168,76,.07) 0%,transparent 60%);}
-.stars{position:absolute;inset:0;background-image:
-  radial-gradient(1px 1px at 8%  12%,rgba(255,255,255,.65) 0%,transparent 100%),
-  radial-gradient(1px 1px at 22% 38%,rgba(255,255,255,.40) 0%,transparent 100%),
-  radial-gradient(1px 1px at 38%  8%,rgba(255,255,255,.55) 0%,transparent 100%),
-  radial-gradient(1px 1px at 52% 52%,rgba(255,255,255,.30) 0%,transparent 100%),
-  radial-gradient(1px 1px at 68% 18%,rgba(255,255,255,.60) 0%,transparent 100%),
-  radial-gradient(1px 1px at 83% 42%,rgba(255,255,255,.45) 0%,transparent 100%),
-  radial-gradient(1px 1px at 14% 72%,rgba(255,255,255,.50) 0%,transparent 100%),
-  radial-gradient(1px 1px at 58% 78%,rgba(255,255,255,.40) 0%,transparent 100%),
-  radial-gradient(1px 1px at 91% 62%,rgba(255,255,255,.55) 0%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 74% 90%,rgba(255,255,255,.65) 0%,transparent 100%);}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: 'Tajawal', sans-serif; background: var(--bg); 
+  color: var(--text); overflow-x: hidden; transition: 0.5s;
+}
+body.ltr { font-family: 'Syne', sans-serif; direction: ltr; text-align: left; }
 
-/* LANG BTN — inside nav */
-.lang-btn{background:rgba(8,20,45,.6);border:1px solid var(--gold);
-  border-radius:50px;padding:7px 16px;cursor:pointer;
-  font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;
-  backdrop-filter:blur(12px);transition:all .3s;
-  display:flex;align-items:center;gap:6px;font-family:inherit;
-  box-shadow:0 0 14px rgba(201,168,76,.15);}
-.lang-btn:hover{background:var(--gold);color:#000;box-shadow:0 0 22px rgba(201,168,76,.5);}
-.lang-icon{font-size:13px;}
+/* الخلفية الفضائية */
+.bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bg-fx::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(10, 240, 255, 0.05), transparent 70%);
+}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:18px 48px;display:flex;justify-content:space-between;align-items:center;
-  background:linear-gradient(to bottom,rgba(3,8,18,.96),transparent);
-  backdrop-filter:blur(6px);}
-.nav-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;
-  background:linear-gradient(135deg,var(--gold-l),var(--gold));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-logo span{font-size:13px;letter-spacing:4px;font-weight:600;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-cta{background:linear-gradient(135deg,var(--gold),#9a7228);color:#000;border:none;
-  padding:10px 26px;border-radius:50px;font-size:13px;font-weight:700;
-  cursor:pointer;transition:all .3s;font-family:inherit;}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--gg);}
+/* القائمة العلوية */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--cyan); }
+.lang-btn {
+  background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
+  padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s;
+}
+.lang-btn:hover { background: var(--cyan); color: #000; }
 
-/* HERO */
-.hero{position:relative;z-index:1;min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:110px 24px 50px;text-align:center;}
-.badge{display:inline-flex;align-items:center;gap:8px;
-  background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);
-  border-radius:50px;padding:6px 20px;font-size:12px;color:var(--gold-l);
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;
-  animation:fdDown .8s ease both;}
-.badge::before{content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--gold);animation:blink 2s infinite;}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
-.hero-title{font-family:'Syne',sans-serif;font-weight:800;line-height:1;
-  margin-bottom:10px;animation:fdDown .8s .1s ease both;
-  display:flex;flex-direction:column;align-items:center;gap:4px;}
-.wu{font-size:clamp(56px,12vw,120px);
-  background:linear-gradient(135deg,#fff 30%,var(--gold-l));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  display:block;line-height:1;}
-.wc{font-size:clamp(14px,2.8vw,28px);letter-spacing:10px;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  display:block;font-weight:600;margin-top:-4px;opacity:.9;}
-.hero-sub{font-size:clamp(14px,2vw,18px);color:var(--text2);max-width:520px;
-  line-height:1.8;margin-bottom:36px;animation:fdDown .8s .2s ease both;}
+/* قسم الهيرو والدوران */
+.hero {
+  position: relative; height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 1; text-align: center;
+}
+.hero-content { margin-bottom: 30px; z-index: 20; pointer-events: none; }
+.badge { background: rgba(10, 240, 255, 0.1); padding: 5px 15px; border-radius: 20px; color: var(--cyan); font-size: 14px; }
 
-/* GLOBE SCENE — responsive via CSS var */
-.scene{position:relative;
-  width:min(480px, 90vw);
-  height:min(480px, 90vw);
-  margin:0 auto 30px;
-  animation:fdIn 1s .3s ease both;
-  flex-shrink:0;}
+/* المنظومة الدوارة */
+.scene { position: relative; width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
+.unimy-center {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, #1a4a8a, #05102a);
+  box-shadow: 0 0 40px var(--cyan);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 24px;
+}
 
-/* Orbit rings */
-.oring{position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);border-radius:50%;
-  border:1px dashed rgba(45,111,212,.18);}
-.o1{width:72%;height:72%;animation:oSpin 26s linear infinite;}
-.o2{width:94%;height:94%;animation:oSpin 38s linear infinite reverse;}
-@keyframes oSpin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+.orbit-container { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.bubble {
+  position: absolute; top: 50%; left: 50%; width: 70px; height: 70px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(10, 240, 255, 0.2); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: bold; pointer-events: auto; cursor: pointer; transition: 0.3s;
+}
+.bubble:hover { border-color: var(--cyan); box-shadow: 0 0 20px var(--cyan); scale: 1.1; }
 
-/* Globe sphere: 56% of scene (40% bigger) */
-.globe{position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:56%;height:56%;
-  border-radius:50%;
-  background:radial-gradient(circle at 32% 32%,#1d6ab5 0%,#0c2248 55%,#050d1e 100%);
-  box-shadow:0 0 80px rgba(26,74,138,.7),0 0 160px rgba(26,74,138,.3),inset 0 0 50px rgba(10,240,255,.14);
-  overflow:hidden;z-index:4;}
-.globe::before{content:'';position:absolute;inset:0;border-radius:50%;
-  background:
-    repeating-linear-gradient(0deg,transparent,transparent 14px,rgba(255,255,255,.04) 14px,rgba(255,255,255,.04) 15px),
-    repeating-linear-gradient(90deg,transparent,transparent 14px,rgba(255,255,255,.04) 14px,rgba(255,255,255,.04) 15px);}
-.globe::after{content:'';position:absolute;top:10%;left:15%;width:40%;height:32%;
-  border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.13) 0%,transparent 70%);}
+/* أنيميشن الدوران */
+@keyframes rotateOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes keepUpright { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
 
-/* 3D TEXT — centered inside globe */
-.globe-3d{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  z-index:6;
-  display:flex;flex-direction:column;align-items:center;
-  gap:3px;width:85%;text-align:center;}
-.g3d-u{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(18px,7cqw,38px);
-  font-weight:800;letter-spacing:1px;
-  display:block;white-space:nowrap;
-  background:linear-gradient(180deg,#fffbe0 0%,var(--gold-l) 45%,var(--gold) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(201,168,76,.6)) drop-shadow(2px 3px 0 rgba(80,40,0,.7));
-  transform:rotateX(12deg) rotateY(-4deg);}
-.g3d-c{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(8px,2.8cqw,15px);
-  font-weight:600;letter-spacing:5px;
-  display:block;white-space:nowrap;
-  background:linear-gradient(180deg,#fff 0%,var(--cyan) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(10,240,255,.5));
-  transform:rotateX(12deg) rotateY(-4deg);}
+/* توزيع المدارات */
+.b1 { animation: rotateOrbit 20s linear infinite; } .b1 .bubble { transform: translate(150px); animation: keepUpright 20s linear infinite; }
+.b2 { animation: rotateOrbit 25s linear infinite reverse; } .b2 .bubble { transform: translate(-160px); animation: keepUpright 25s linear infinite reverse; }
+.b3 { animation: rotateOrbit 18s linear infinite; } .b3 .bubble { transform: translate(0, 170px); animation: keepUpright 18s linear infinite; }
+.b4 { animation: rotateOrbit 30s linear infinite reverse; } .b4 .bubble { transform: translate(0, -180px); animation: keepUpright 30s linear infinite reverse; }
+.b5 { animation: rotateOrbit 22s linear infinite; } .b5 .bubble { transform: translate(120px, 120px); animation: keepUpright 22s linear infinite; }
+.b6 { animation: rotateOrbit 28s linear infinite reverse; } .b6 .bubble { transform: translate(-120px, -120px); animation: keepUpright 28s linear infinite reverse; }
+.b7 { animation: rotateOrbit 15s linear infinite; } .b7 .bubble { transform: translate(-130px, 130px); animation: keepUpright 15s linear infinite; }
+.b8 { animation: rotateOrbit 35s linear infinite reverse; } .b8 .bubble { transform: translate(130px, -130px); animation: keepUpright 35s linear infinite reverse; }
 
-/* globe container query for font scaling */
-.globe{container-type:inline-size;}
+/* التذييل */
+footer { padding: 40px; text-align: center; z-index: 10; position: relative; border-top: 1px solid var(--border); }
+.social { display: flex; justify-content: center; gap: 20px; margin-bottom: 15px; }
+.social a { color: var(--text2); text-decoration: none; font-size: 14px; transition: 0.3s; }
+.social a:hover { color: var(--cyan); }
 
-/* FEATURE ICONS (JS-positioned) */
-.fi{position:absolute;
-  width:clamp(40px,8%,52px);height:clamp(40px,8%,52px);
-  border-radius:50%;
-  background:rgba(4,12,28,.92);border:1px solid rgba(45,111,212,.45);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--cyan);backdrop-filter:blur(14px);
-  transition:border-color .25s,color .25s;
-  cursor:default;z-index:10;
-  transform:translate(-50%,-50%);
-  will-change:left,top;}
-.fi svg{width:45%;height:45%;flex-shrink:0;}
-.fi:hover{
-  border-color:var(--gold) !important;color:var(--gold) !important;
-  box-shadow:0 0 28px var(--gg),inset 0 0 12px rgba(201,168,76,.08) !important;
-  transform:translate(-50%,-50%) scale(1.22) !important;}
-
-/* AVATARS */
-.pav{position:absolute;
-  width:clamp(44px,9%,60px);height:clamp(44px,9%,60px);
-  border-radius:50%;border:2px solid rgba(201,168,76,.45);
-  background:var(--bg);display:flex;align-items:center;justify-content:center;
-  font-size:clamp(18px,4%,26px);z-index:6;
-  box-shadow:0 0 22px rgba(201,168,76,.18);}
-.pav1{top:10%;right:4%;}.pav2{top:53%;right:2%;}.pav3{bottom:6%;left:5%;}.pav4{top:12%;left:2%;}
-
-/* CTA */
-.cta{display:inline-flex;align-items:center;gap:10px;
-  background:linear-gradient(135deg,var(--gold),#9a7228);color:#000;
-  border:none;padding:15px 38px;border-radius:50px;font-size:15px;
-  font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s;
-  box-shadow:0 8px 32px rgba(201,168,76,.28);}
-.cta:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(201,168,76,.48);}
-.cta-arrow{font-size:16px;line-height:1;}
-
-/* FEATURES */
-.features{position:relative;z-index:1;padding:90px 48px;max-width:1200px;margin:0 auto;}
-.sec-label{text-align:center;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-.sec-title{text-align:center;font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,44px);font-weight:800;margin-bottom:52px;
-  background:linear-gradient(135deg,#fff,var(--text2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
-.feat-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px 26px;
-  position:relative;overflow:hidden;backdrop-filter:blur(20px);transition:transform .4s,box-shadow .4s,border-color .4s;}
-.feat-card:hover{transform:translateY(-7px);border-color:rgba(45,111,212,.5);box-shadow:0 22px 60px rgba(0,0,0,.4),0 0 40px var(--gb);}
-.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.38),transparent);}
-.feat-ico{width:48px;height:48px;border-radius:13px;margin-bottom:18px;
-  background:linear-gradient(135deg,rgba(45,111,212,.18),rgba(106,61,232,.18));
-  border:1px solid rgba(45,111,212,.28);display:flex;align-items:center;justify-content:center;color:var(--cyan);}
-.feat-ico svg{width:22px;height:22px;}
-.feat-card h3{font-size:16px;font-weight:700;margin-bottom:10px;}
-.feat-card p{font-size:14px;color:var(--text2);line-height:1.75;}
-
-/* COMING SOON */
-.cs{position:relative;z-index:1;padding:70px 24px;}
-.cs-inner{max-width:720px;margin:0 auto;text-align:center;
-  background:linear-gradient(135deg,rgba(8,20,45,.92),rgba(5,12,28,.92));
-  border:1px solid rgba(201,168,76,.18);border-radius:32px;padding:60px 44px;
-  position:relative;overflow:hidden;backdrop-filter:blur(30px);}
-.cs-inner::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-  background:radial-gradient(ellipse at center,rgba(45,111,212,.07) 0%,transparent 60%);
-  animation:rglow 14s linear infinite;}
-@keyframes rglow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
-.cs-eye{display:block;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
-.cs-title{font-family:'Syne',sans-serif;font-size:clamp(34px,6vw,62px);font-weight:800;margin-bottom:14px;
-  background:linear-gradient(135deg,#fff 40%,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.cs-sub{color:var(--text2);font-size:16px;margin-bottom:44px;line-height:1.75;}
-.soon-blocks{display:flex;justify-content:center;gap:12px;margin-bottom:42px;flex-wrap:wrap;}
-.sb{background:rgba(255,255,255,.04);border:1px solid rgba(45,111,212,.28);
-  border-radius:16px;padding:16px 22px;min-width:84px;}
-.sb-ico{font-size:22px;display:block;margin-bottom:6px;}
-.sb-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
-
-/* FOOTER */
-footer{position:relative;z-index:1;border-top:1px solid var(--border);
-  padding:36px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-.foot-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:2px;
-  background:linear-gradient(135deg,var(--gold-l),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.foot-logo span{font-size:12px;letter-spacing:4px;font-weight:600;
-  background:linear-gradient(135deg,var(--cyan),var(--blue));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.foot-copy{font-size:13px;color:var(--text3);}
-.socials{display:flex;gap:10px;}
-.sl{width:38px;height:38px;border-radius:50%;
-  background:rgba(255,255,255,.04);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  text-decoration:none;transition:all .3s;}
-.sl svg{width:16px;height:16px;fill:var(--text2);transition:fill .3s;}
-.sl:hover{border-color:var(--gold);background:rgba(201,168,76,.1);box-shadow:0 0 18px var(--gg);transform:translateY(-3px);}
-.sl:hover svg{fill:var(--gold);}
-
-/* ANIMATIONS */
-@keyframes fdDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fdUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fdIn{from{opacity:0;}to{opacity:1;}}
-.feat-card:nth-child(1){animation:fdUp .6s .1s ease both;}
-.feat-card:nth-child(2){animation:fdUp .6s .2s ease both;}
-.feat-card:nth-child(3){animation:fdUp .6s .3s ease both;}
-.feat-card:nth-child(4){animation:fdUp .6s .4s ease both;}
-
-@media(max-width:600px){
-  nav{padding:14px 18px;}
-  .features{padding:60px 18px;}
-  .cs-inner{padding:44px 20px;}
-  footer{padding:26px 18px;flex-direction:column;text-align:center;}
-  .lang-btn{bottom:18px;left:18px;}
-  body.ltr .lang-btn{left:auto;right:18px;}
+@media (max-width: 600px) {
+  .scene { width: 300px; height: 300px; }
+  .bubble { width: 55px; height: 55px; font-size: 9px; }
+  .b1 .bubble { transform: translate(110px); }
+  .b2 .bubble { transform: translate(-120px); }
 }
 </style>
 </head>
 <body>
-<div class="bg-fx"><div class="stars"></div></div>
+<div class="bg-fx"></div>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">UNIMY<span> CHAT</span></div>
-  <div style="display:flex;align-items:center;gap:12px;">
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
-      <span class="lang-icon">🌐</span>
-      <span id="langTxt">EN</span>
-    </button>
-    <button class="nav-cta" id="navCta">اشترك الآن</button>
-  </div>
+  <div class="nav-logo">UniMy</div>
+  <button class="lang-btn" id="langBtn">EN</button>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="badge" id="badge">✦ قادم قريباً ✦</div>
-  <h1 class="hero-title">
-    <span class="wu">UNIMY</span>
-    <span class="wc">C H A T</span>
-  </h1>
-  <p class="hero-sub" id="heroSub">دردشة عالمية وتصاميم احترافية للجميع — في كل مكان من العالم</p>
-
-  <!-- GLOBE SCENE -->
-  <div class="scene" id="scene">
-    <div class="oring o1"></div>
-    <div class="oring o2"></div>
-
-    <!-- Globe -->
-    <div class="globe">
-      <div class="globe-3d" id="g3d">
-        <span class="g3d-u" id="gu">UNIMY</span>
-        <span class="g3d-c" id="gc">C H A T</span>
-      </div>
-    </div>
-
-    <!-- Avatars -->
-    <div class="pav pav1">👩‍💼</div>
-    <div class="pav pav2">👨‍💻</div>
-    <div class="pav pav3">👩‍🎨</div>
-    <div class="pav pav4">👨‍🚀</div>
-
-    <!-- Feature icons (SVG — no font dependency) -->
-    <div class="fi" id="fi0" title="Video">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.36a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
-    </div>
-    <div class="fi" id="fi1" title="Chat">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-    </div>
-    <div class="fi" id="fi2" title="Design">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    </div>
-    <div class="fi" id="fi3" title="AI">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v1h1a3 3 0 010 6h-1v1a4 4 0 01-8 0v-1H7a3 3 0 010-6h1V6a4 4 0 014-4z"/></svg>
-    </div>
-    <div class="fi" id="fi4" title="Shield">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    </div>
-    <div class="fi" id="fi5" title="Speed">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    </div>
-    <div class="fi" id="fi6" title="Play">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-    </div>
-    <div class="fi" id="fi7" title="Camera">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    </div>
+  <div class="hero-content">
+    <span class="badge" id="badgeText">المنظومة الشاملة</span>
+    <h2 id="heroSub">عالم واحد، ثمانية مفاهيم، إمكانيات لا حصر لها</h2>
   </div>
 
-  <button class="cta" id="heroCta">
-    <span class="cta-arrow" id="ctaArrow">←</span>
-    <span id="ctaTxt">اشترك الآن</span>
-  </button>
-</section>
-
-<!-- FEATURES -->
-<section class="features">
-  <p class="sec-label" id="secLbl">ما الذي نقدمه</p>
-  <h2 class="sec-title" id="secTitle">مميزات لا مثيل لها</h2>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
-      </div>
-      <h3 id="f1t">دردشة عالمية</h3>
-      <p id="f1d">تواصل مع أشخاص من جميع أنحاء العالم بسهولة ودون حدود جغرافية</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="3.5"/><circle cx="6.5" cy="17.5" r="3.5"/><path d="M6.5 14V11m7 3.5V11M13.5 10H6.5"/></svg>
-      </div>
-      <h3 id="f2t">تصاميم احترافية</h3>
-      <p id="f2d">أدوات تصميم متقدمة تمكّنك من إنشاء محتوى بصري مذهل ومحترف</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <h3 id="f3t">خصوصية وأمان</h3>
-      <p id="f3d">حماية كاملة لبياناتك وخصوصيتك مع تشفير من الطرف إلى الطرف</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-ico">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      </div>
-      <h3 id="f4t">سرعة فائقة</h3>
-      <p id="f4d">استجابة فورية وأداء سلس على جميع الأجهزة وفي كل مكان</p>
-    </div>
+  <div class="scene">
+    <div class="unimy-center">UniMy</div>
+    <div class="orbit-container b1"><div class="bubble"><span class="b-txt">صداقة</span></div></div>
+    <div class="orbit-container b2"><div class="bubble"><span class="b-txt">تصميم</span></div></div>
+    <div class="orbit-container b3"><div class="bubble"><span class="b-txt">عمل</span></div></div>
+    <div class="orbit-container b4"><div class="bubble"><span class="b-txt">مال</span></div></div>
+    <div class="orbit-container b5"><div class="bubble"><span class="b-txt">دردشة</span></div></div>
+    <div class="orbit-container b6"><div class="bubble"><span class="b-txt">إبداع</span></div></div>
+    <div class="orbit-container b7"><div class="bubble"><span class="b-txt">تجارة</span></div></div>
+    <div class="orbit-container b8"><div class="bubble"><span class="b-txt">وحدة</span></div></div>
   </div>
 </section>
 
-<!-- COMING SOON -->
-<section class="cs">
-  <div class="cs-inner">
-    <span class="cs-eye" id="csEye">كن الأول</span>
-    <h2 class="cs-title" id="csTitle">قادم قريباً</h2>
-    <p class="cs-sub" id="csSub">كن خبيراً في أول تطبيق رقمي عالمي — سجّل اهتمامك الآن وكن من أوائل المستخدمين</p>
-    <div class="soon-blocks">
-      <div class="sb"><span class="sb-ico">🚀</span><span class="sb-lbl" id="sl1">إطلاق قريب</span></div>
-      <div class="sb"><span class="sb-ico">🌍</span><span class="sb-lbl" id="sl2">مجتمع عالمي</span></div>
-      <div class="sb"><span class="sb-ico">⭐</span><span class="sb-lbl" id="sl3">تجربة فريدة</span></div>
-    </div>
-    <button class="cta" id="csCta">
-      <span class="cta-arrow" id="csArrow">←</span>
-      <span id="csTxt">سجّل اهتمامك</span>
-    </button>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="foot-logo">UNIMY<span> CHAT</span></div>
-  <p class="foot-copy
+  <div class="social">
+    <a href="#">Twitter / X</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+  </div>
+  <p id="footerCopy">© 2024 UniMy. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+const translations = {
+  ar: {
+    badge: "المنظومة الشاملة",
+    sub: "عالم واحد، ثمانية مفاهيم، إمكانيات لا حصر لها",
+    copy: "© 2024 UniMy. جميع الحقوق محفوظة.",
+    bubbles: ["صداقة", "تصميم", "عمل", "مال", "دردشة", "إبداع", "تجارة", "وحدة"]
+  },
+  en: {
+    badge: "Comprehensive Ecosystem",
+    sub: "One World, Eight Concepts, Endless Possibilities",
+    copy: "© 2024 UniMy. All Rights Reserved.",
+    bubbles: ["Friendship", "Design", "Work", "Money", "Chat", "Creativity", "Trade", "Unity"]
+  }
+};
+
+const langBtn = document.getElementById('langBtn');
+langBtn.addEventListener('click', () => {
+  const isAr = document.body.getAttribute('dir') === 'rtl';
+  const nextLang = isAr ? 'en' : 'ar';
+  
+  document.body.setAttribute('dir', isAr ? 'ltr' : 'rtl');
+  document.body.classList.toggle('ltr');
+  langBtn.textContent = isAr ? 'AR' : 'EN';
+
+  document.getElementById('badgeText').textContent = translations[nextLang].badge;
+  document.getElementById('heroSub').textContent = translations[nextLang].sub;
+  document.getElementById('footerCopy').textContent = translations[nextLang].copy;
+
+  const bubbleTexts = document.querySelectorAll('.b-txt');
+  bubbleTexts.forEach((el, index) => {
+    el.textContent = translations[nextLang].bubbles[index];
+  });
+});
+</script>
+</body>
+</html>
+
