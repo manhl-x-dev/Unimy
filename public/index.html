@@ -298,21 +298,62 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);
 <div class="bg-fx"><div class="stars"></div></div>
 
 <!-- MODALS -->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="scrollToTop()" role="<!-- MODALS -->
 <div class="modal" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-content">
+  <div class="modal-content" style="max-width: 480px;">
     <button class="modal-close" onclick="closeModal('subscribeModal')" aria-label="إغلاق">✕</button>
-    <div style="font-size: 60px; margin-bottom: 20px; text-align: center;">🚀</div>
-    <h3 style="font-size: 28px; margin-bottom: 15px; text-align: center;">قريباً!</h3>
-    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 30px; color: var(--text2); text-align: center;">
+    
+    <!-- أيقونة كبيرة -->
+    <div style="font-size: 60px; margin-bottom: 20px; text-align: center; animation: float 3s ease-in-out infinite;">🚀</div>
+    
+    <!-- العنوان من ملف الترجمات -->
+    <h3 style="font-size: 28px; margin-bottom: 15px; text-align: center; background: linear-gradient(135deg, var(--gold-l), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="modalNewTitle">🚀 قريباً!</h3>
+    
+    <!-- الوصف من ملف الترجمات -->
+    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 30px; color: var(--text2); text-align: center;" id="modalNewDesc">
       منصة UnimyChat تحت التطوير حالياً<br>
       <strong style="color: var(--gold-l);">تابعنا على السوشيال ميديا</strong><br>
       لتصلك كل الأخبار أولاً بأول
     </p>
-    <div style="display: flex; justify-content: center; gap: 25px; margin: 30px 0 20px;">
-      <a href="https://x.com/unimy_ar" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(45deg, #f09433, #d62976, #962fbf); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">✖️</a>
-      <a href="https://www.instagram.com/unimy_ar?igsh=dXl1OWlpYzdwbWl5" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(45deg, #f09433, #d62976, #962fbf); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">📷</a>
-      <a href="https://www.tiktok.com/@unimy_ar?_r=1&_t=ZN-94aI3aQbWr8" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; text-decoration: none; transition: transform 0.3s; box-shadow: 0 5px 20px rgba(0,0,0,0.3);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">⏱️</a>
+    
+    <!-- أيقونات السوشيال ميديا - ثلاث أيقونات -->
+    <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0 20px; flex-wrap: wrap;">
+      
+      <!-- انستغرام -->
+      <a href="https://instagram.com/unimychat" target="_blank" rel="noopener noreferrer" 
+         style="background: linear-gradient(45deg, #f09433, #d62976, #962fbf); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'"
+         aria-label="Instagram">📷</a>
+      
+      <!-- تيك توك -->
+      <a href="https://tiktok.com/@unimychat" target="_blank" rel="noopener noreferrer" 
+         style="background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'"
+         aria-label="TikTok">⏱️</a>
+      
+      <!-- إكس (تويتر سابقاً) - تم إضافته حديثاً -->
+      <a href="https://x.com/unimy_ar" target="_blank" rel="noopener noreferrer" 
+         style="background: #000000; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'; this.style.background='#333333';" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'; this.style.background='#000000';"
+         aria-label="X">𝕏</a>
     </div>
+    
+    <!-- نص "@unimy_ar على جميع المنصات" مع تحديث الرابط -->
+    <p style="color: var(--text3); font-size: 13px; margin-top: 10px; margin-bottom: 20px; text-align: center;">
+      <a href="https://x.com/unimy_ar" target="_blank" rel="noopener noreferrer" style="color: var(--gold-l); text-decoration: none;">@unimy_ar</a> 
+      <span id="onAllPlatforms">على جميع المنصات</span>
+    </p>
+    
+    <!-- زر إغلاق -->
+    <button class="modal-btn" onclick="closeModal('subscribeModal')" style="margin-top: 10px; background: linear-gradient(135deg, var(--gold), #9a7228);" id="modalCloseBtn">
+      حسناً
+    </button>
   </div>
 </div>
 
@@ -327,11 +368,74 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);
   </div>
 </div>
 
-<div class="toast" id="toast" role="alert">تم التسجيل بنجاح!</div>
+<div class="toast" id="toast" role="alert">تم التسجيل بنجاح!</div><!-- MODALS -->
+<div class="modal" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content" style="max-width: 480px;">
+    <button class="modal-close" onclick="closeModal('subscribeModal')" aria-label="إغلاق">✕</button>
+    
+    <!-- أيقونة كبيرة -->
+    <div style="font-size: 60px; margin-bottom: 20px; text-align: center; animation: float 3s ease-in-out infinite;">🚀</div>
+    
+    <!-- العنوان من ملف الترجمات -->
+    <h3 style="font-size: 28px; margin-bottom: 15px; text-align: center; background: linear-gradient(135deg, var(--gold-l), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="modalNewTitle">🚀 قريباً!</h3>
+    
+    <!-- الوصف من ملف الترجمات -->
+    <p style="font-size: 16px; line-height: 1.8; margin-bottom: 30px; color: var(--text2); text-align: center;" id="modalNewDesc">
+      منصة UnimyChat تحت التطوير حالياً<br>
+      <strong style="color: var(--gold-l);">تابعنا على السوشيال ميديا</strong><br>
+      لتصلك كل الأخبار أولاً بأول
+    </p>
+    
+    <!-- أيقونات السوشيال ميديا - ثلاث أيقونات -->
+    <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0 20px; flex-wrap: wrap;">
+      
+      <!-- انستغرام -->
+      <a href="https://instagram.com/unimychat" target="_blank" rel="noopener noreferrer" 
+         style="background: linear-gradient(45deg, #f09433, #d62976, #962fbf); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'"
+         aria-label="Instagram">📷</a>
+      
+      <!-- تيك توك -->
+      <a href="https://tiktok.com/@unimychat" target="_blank" rel="noopener noreferrer" 
+         style="background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'"
+         aria-label="TikTok">⏱️</a>
+      
+      <!-- إكس (تويتر سابقاً) - تم إضافته حديثاً -->
+      <a href="https://x.com/unimy_ar" target="_blank" rel="noopener noreferrer" 
+         style="background: #000000; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" 
+         onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.5)'; this.style.background='#333333';" 
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.3)'; this.style.background='#000000';"
+         aria-label="X">𝕏</a>
+    </div>
+    
+    <!-- نص "@unimy_ar على جميع المنصات" مع تحديث الرابط -->
+    <p style="color: var(--text3); font-size: 13px; margin-top: 10px; margin-bottom: 20px; text-align: center;">
+      <a href="https://x.com/unimy_ar" target="_blank" rel="noopener noreferrer" style="color: var(--gold-l); text-decoration: none;">@unimy_ar</a> 
+      <span id="onAllPlatforms">على جميع المنصات</span>
+    </p>
+    
+    <!-- زر إغلاق -->
+    <button class="modal-btn" onclick="closeModal('subscribeModal')" style="margin-top: 10px; background: linear-gradient(135deg, var(--gold), #9a7228);" id="modalCloseBtn">
+      حسناً
+    </button>
+  </div>
+</div>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo" onclick="scrollToTop()" role="button" tabindex="0" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToTop(); }" aria-label="العودة للأعلى">UNIMY<span> CHAT</span></div>
+<div class="modal" id="interestModal" role="dialog" aria-modal="true" aria-labelledby="interestTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('interestModal')" aria-label="إغلاق">✕</button>
+    <h3 id="interestTitle">سجل اهتمامك</h3>
+    <p id="interestDesc">كن من أوائل المستخدمين عند الإطلاق</p>
+    <input type="text" class="modal-input" id="interestName" placeholder="الاسم" aria-label="الاسم">
+    <input type="email" class="modal-input" id="interestEmail" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني">
+    <button class="modal-btn" onclick="registerInterest()" id="interestBtn">تسجيل</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert">تم التسجيل بنجاح!</div>button" tabindex="0" onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); scrollToTop(); }" aria-label="العودة للأعلى">UNIMY<span> CHAT</span></div>
   <div style="display:flex;align-items:center;gap:12px;">
     <button class="lang-btn" id="langBtn" aria-label="تغيير اللغة" aria-live="polite">
       <span class="lang-icon">🌐</span>
@@ -483,16 +587,20 @@ window.translations = {
     sl2: 'مجتمع عالمي',
     sl3: 'تجربة فريدة',
     csTxt: 'سجّل اهتمامك',
-    footerText: '© 2026 جميع الحقوق محفوظة',
-    modalTitle: 'اشترك في النشرة البريدية',
-    modalDesc: 'كن أول من يعلم بموعد الإطلاق واحصل على مزايا حصرية',
+    footerText: '© 2025 جميع الحقوق محفوظة',
+    modalTitle: '🚀 قريباً!',
+    modalDesc: 'منصة UnimyChat تحت التطوير حالياً<br>تابعنا على السوشيال ميديا<br>لتصلك كل الأخبار أولاً بأول',
     modalBtn: 'اشتراك',
     interestTitle: 'سجل اهتمامك',
     interestDesc: 'كن من أوائل المستخدمين عند الإطلاق',
     interestBtn: 'تسجيل',
     toastSuccess: 'تم التسجيل بنجاح!',
     invalidEmail: 'الرجاء إدخال بريد إلكتروني صحيح',
-    fillAllFields: 'الرجاء إدخال جميع البيانات بشكل صحيح'
+    fillAllFields: 'الرجاء إدخال جميع البيانات بشكل صحيح',
+    modalCloseBtn: 'حسناً',
+    instagram: 'انستغرام',
+    tiktok: 'تيك توك',
+    x: 'إكس'
   },
   en: {
     lang: 'AR',
@@ -517,16 +625,20 @@ window.translations = {
     sl2: 'Global Community',
     sl3: 'Unique Experience',
     csTxt: 'Register Interest',
-    footerText: '© 2026 All rights reserved',
-    modalTitle: 'Subscribe to Newsletter',
-    modalDesc: 'Be the first to know about the launch and get exclusive benefits',
+    footerText: '© 2025 All rights reserved',
+    modalTitle: '🚀 Coming Soon!',
+    modalDesc: 'UnimyChat platform is under development<br>Follow us on social media<br>for all the latest news',
     modalBtn: 'Subscribe',
     interestTitle: 'Register Interest',
     interestDesc: 'Be among the first users at launch',
     interestBtn: 'Register',
     toastSuccess: 'Successfully registered!',
     invalidEmail: 'Please enter a valid email',
-    fillAllFields: 'Please fill all fields correctly'
+    fillAllFields: 'Please fill all fields correctly',
+    modalCloseBtn: 'OK',
+    instagram: 'Instagram',
+    tiktok: 'TikTok',
+    x: 'X'
   }
 };
 
@@ -796,7 +908,69 @@ class BubbleSystem {
   
   animate() {
     this.updateBubbles();
-    this.draw();
+// تبديل اللغة
+function toggleLang() {
+  window.currentLang = window.currentLang === 'ar' ? 'en' : 'ar';
+  saveLanguagePreference(window.currentLang);
+  document.body.classList.toggle('ltr', window.currentLang === 'en');
+  document.documentElement.lang = window.currentLang === 'ar' ? 'ar' : 'en';
+  document.documentElement.dir = window.currentLang === 'ar' ? 'rtl' : 'ltr';
+  
+  const t = window.translations[window.currentLang];
+  
+  // تحديث النصوص الأساسية
+  document.getElementById('langTxt').textContent = t.lang;
+  document.getElementById('badge').textContent = t.badge;
+  document.getElementById('heroSub').textContent = t.heroSub;
+  document.getElementById('ctaTxt').textContent = t.ctaTxt;
+  document.getElementById('navCta').textContent = t.navCta;
+  document.getElementById('secLbl').textContent = t.secLbl;
+  document.getElementById('secTitle').textContent = t.secTitle;
+  document.getElementById('f1t').textContent = t.f1t;
+  document.getElementById('f1d').textContent = t.f1d;
+  document.getElementById('f2t').textContent = t.f2t;
+  document.getElementById('f2d').textContent = t.f2d;
+  document.getElementById('f3t').textContent = t.f3t;
+  document.getElementById('f3d').textContent = t.f3d;
+  document.getElementById('f4t').textContent = t.f4t;
+  document.getElementById('f4d').textContent = t.f4d;
+  document.getElementById('csEye').textContent = t.csEye;
+  document.getElementById('csTitle').textContent = t.csTitle;
+  document.getElementById('csSub').textContent = t.csSub;
+  document.getElementById('sl1').textContent = t.sl1;
+  document.getElementById('sl2').textContent = t.sl2;
+  document.getElementById('sl3').textContent = t.sl3;
+  document.getElementById('csTxt').textContent = t.csTxt;
+  document.getElementById('footerText').textContent = t.footerText;
+  
+  // تحديث المودالات
+  document.getElementById('modalTitle').textContent = t.modalTitle;
+  document.getElementById('modalDesc').innerHTML = t.modalDesc;
+  document.getElementById('modalBtn').textContent = t.modalBtn;
+  document.getElementById('interestTitle').textContent = t.interestTitle;
+  document.getElementById('interestDesc').textContent = t.interestDesc;
+  document.getElementById('interestBtn').textContent = t.interestBtn;
+  
+  // تحديث المودال الجديد
+  if (document.getElementById('modalNewTitle')) {
+    document.getElementById('modalNewTitle').textContent = t.modalTitle;
+  }
+  if (document.getElementById('modalNewDesc')) {
+    document.getElementById('modalNewDesc').innerHTML = t.modalDesc;
+  }
+  if (document.getElementById('modalCloseBtn')) {
+    document.getElementById('modalCloseBtn').textContent = t.modalCloseBtn;
+  }
+  if (document.getElementById('onAllPlatforms')) {
+    document.getElementById('onAllPlatforms').textContent = window.currentLang === 'ar' ? 'على جميع المنصات' : 'on all platforms';
+  }
+  
+  // تحديث اتجاه الأسهم
+  const arrows = document.querySelectorAll('.cta-arrow');
+  arrows.forEach(arrow => {
+    arrow.textContent = window.currentLang === 'ar' ? '←' : '→';
+  });
+    }    this.draw();
     this.animationFrame = requestAnimationFrame(() => this.animate());
   }
   
@@ -825,52 +999,7 @@ function loadLanguagePreference() {
   }
 }
 
-// تبديل اللغة
-function toggleLang() {
-  window.currentLang = window.currentLang === 'ar' ? 'en' : 'ar';
-  saveLanguagePreference(window.currentLang);
-  document.body.classList.toggle('ltr', window.currentLang === 'en');
-  document.documentElement.lang = window.currentLang === 'ar' ? 'ar' : 'en';
-  document.documentElement.dir = window.currentLang === 'ar' ? 'rtl' : 'ltr';
-  
-  const t = window.translations[window.currentLang];
-  
-  document.getElementById('langTxt').textContent = t.lang;
-  document.getElementById('badge').textContent = t.badge;
-  document.getElementById('heroSub').textContent = t.heroSub;
-  document.getElementById('ctaTxt').textContent = t.ctaTxt;
-  document.getElementById('navCta').textContent = t.navCta;
-  document.getElementById('secLbl').textContent = t.secLbl;
-  document.getElementById('secTitle').textContent = t.secTitle;
-  document.getElementById('f1t').textContent = t.f1t;
-  document.getElementById('f1d').textContent = t.f1d;
-  document.getElementById('f2t').textContent = t.f2t;
-  document.getElementById('f2d').textContent = t.f2d;
-  document.getElementById('f3t').textContent = t.f3t;
-  document.getElementById('f3d').textContent = t.f3d;
-  document.getElementById('f4t').textContent = t.f4t;
-  document.getElementById('f4d').textContent = t.f4d;
-  document.getElementById('csEye').textContent = t.csEye;
-  document.getElementById('csTitle').textContent = t.csTitle;
-  document.getElementById('csSub').textContent = t.csSub;
-  document.getElementById('sl1').textContent = t.sl1;
-  document.getElementById('sl2').textContent = t.sl2;
-  document.getElementById('sl3').textContent = t.sl3;
-  document.getElementById('csTxt').textContent = t.csTxt;
-  document.getElementById('footerText').textContent = t.footerText;
-  
-  document.getElementById('modalTitle').textContent = t.modalTitle;
-  document.getElementById('modalDesc').textContent = t.modalDesc;
-  document.getElementById('modalBtn').textContent = t.modalBtn;
-  document.getElementById('interestTitle').textContent = t.interestTitle;
-  document.getElementById('interestDesc').textContent = t.interestDesc;
-  document.getElementById('interestBtn').textContent = t.interestBtn;
-  
-  const arrows = document.querySelectorAll('.cta-arrow');
-  arrows.forEach(arrow => {
-    arrow.textContent = window.currentLang === 'ar' ? '←' : '→';
-  });
-}
+
 
 // وظائف النوافذ المنبثقة
 function openModal(modalId) {
