@@ -880,11 +880,13 @@ function closeModal(modalId) {
   document.getElementById(modalId).classList.remove('active');
 }
 
-// تسجيل الاهتمام
+// تسجيل الاهتمام - نسخة معدلة
 function registerInterest() {
   const name = document.getElementById('interestName').value;
   const email = document.getElementById('interestEmail').value;
-  if (name && validateEmail(email)) {
+  
+  // تحقق بسيط بدون الحاجة لدالة validateEmail
+  if (name && email && email.includes('@') && email.includes('.')) {
     showToast(window.translations[window.currentLang].toastSuccess);
     closeModal('interestModal');
     document.getElementById('interestName').value = '';
